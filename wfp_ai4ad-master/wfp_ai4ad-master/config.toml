@@ -1,0 +1,31 @@
+[paths]
+dataset_path = "data/features_v2.0.parquet"
+
+[directories]
+logs_dir  = "logs"
+shap_dir  = "output/shap"
+plots_dir = "output/plots"
+html_dir  = "output/html"
+training_dir = "ml_training_parameters"
+
+[filenames]
+log_filename = "log_ml_training"
+
+[model]
+latent_dim  = 16
+hidden_dims = [256, 128]
+
+[training]
+epochs  = 1000 #50
+dropout = 0.3
+batch_size  = 64
+latent_dim  = 16
+hidden_dims = [256, 128] # Autoencoder: 256 hidden_dims[0] -> 128 hidden_dims [1] -> 16 latent_dim
+
+[figures]
+figsize = [15, 10]
+figsize_max = [32, 20]
+figsize_vertical = [15, 18]
+
+[options]
+samples = [62858, 74870, 82358, 67756]

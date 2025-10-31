@@ -1,0 +1,14 @@
+shap
+rich
+torch
+numpy
+pandas
+joblib
+psutil
+pyarrow
+seaborn
+matplotlib
+scikit_learn
+pre-commit
+radon
+pylint

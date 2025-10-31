@@ -1,0 +1,12 @@
+venv/
+__pycache__
+logs/
+output/
+ml_training_parameters/
+tests/
+.mypy_cache/
+.ruff_cache/
+radon_complexity_report.txt
+pylint_report.txt
+notes.txt 
+todos.txt 

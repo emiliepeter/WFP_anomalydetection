@@ -1,0 +1,62 @@
+repos:
+
+  # Black: Code Formatting
+  - repo: https://github.com/psf/black
+    rev: 25.9.0
+    hooks:
+      - id: black
+        args: ["--line-length=100"]
+        language_version: python3
+
+  # Ruff: Linting
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.1
+    hooks:
+      - id: ruff
+
+  # isort: Sort Imports
+  - repo: https://github.com/pycqa/isort
+    rev: 7.0.0
+    hooks:
+      - id: isort
+        args: ["--profile", "black"]
+
+  # Mypy: Type Checking
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.18.2
+    hooks:
+      - id: mypy
+
+  # Docformatter: Code Documentation Formatting
+  - repo: https://github.com/myint/docformatter
+    rev: v1.7.7
+    hooks:
+      - id: docformatter
+        args: ["--in-place", "--recursive", "--wrap-summaries", "100", "--wrap-descriptions", "100", "--pre-summary-newline"]
+        language: python
+        types: [python]
+
+  # Pydocstyle: Code Documentation
+  - repo: https://github.com/pycqa/pydocstyle
+    rev: 6.3.0
+    hooks:
+      - id: pydocstyle
+        args: ["--convention=google", "--add-ignore=D212"]
+
+  # Radon: Complexity Checking
+  - repo: local
+    hooks:
+      - id: radon-cc
+        name: radon cyclomatic complexity
+        entry: bash -c 'radon cc ml_model/ scripts/ utils/ -s -a | tee radon_complexity_report.txt | grep "F"'
+        language: system
+        types: [python]
+
+  # Pylint: Coding Standard and Maintainability Checking
+  - repo: local
+    hooks:
+      - id: pylint
+        name: pylint
+        entry: bash -c 'pylint ml_model/ scripts/ utils/ | tee pylint_report.txt'
+        language: system
+        types: [python]
